@@ -1,6 +1,9 @@
 // Agente utilizado: Claude Opus 5.5 (usado para criar o esqueleto do App.java)
 
 import java.util.ArrayList;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 
 public class App {
@@ -22,9 +25,25 @@ public class App {
     }
 
     // Aluno 2 (João Vitor): loop principal, repete o menu até o usuário escolher sair
-    public static void main(String[] args) {
-        // TODO
+public static void main(String[] args) {
+        gerarRotas();
+        IO.println(rotas.size() + " rotas geradas automaticamente.");
+        int opcao;
+        do {
+            mostrarMenu();
+            opcao = lerNumero("Escolha uma opção: ");
+            switch (opcao) {
+                case 1 -> cadastrarCliente();
+                case 2 -> cadastrarVoo();
+                case 3 -> procurarVoos();
+                case 4 -> criarBilhete();
+                case 5 -> comprarBilhete();
+                case 0 -> IO.println("Saindo do sistema. Até logo!");
+                default -> IO.println("Opção inválida.");
+            }
+        } while (opcao != 0);
     }
+
 
     // Aluno 1 (Matheus Perona): mostra as opções do menu
     static void mostrarMenu() {
@@ -49,9 +68,53 @@ public class App {
         }
     }
 
+    
+
     // Aluno 2 (João Vitor): pede origem, destino e data e lista os voos disponíveis
-    static void procurarVoos() {
-        // TODO
+   static void procurarVoos() {
+        IO.println("\n--- Procurar voos ---");
+        if (voos.isEmpty()) {
+            IO.println("Nenhum voo cadastrado. Cadastre um voo primeiro.");
+            return;
+        }
+        Cidade[] cidades = Cidade.values();
+        IO.println("Cidades:");
+        for (int i = 0; i < cidades.length; i++) {
+            IO.println((i + 1) + " - " + cidades[i]);
+        }
+        int escolhaOrigem = lerNumero("Origem: ");
+        int escolhaDestino = lerNumero("Destino: ");
+        if (escolhaOrigem < 1 || escolhaOrigem > cidades.length
+                || escolhaDestino < 1 || escolhaDestino > cidades.length) {
+            IO.println("Cidade inválida.");
+            return;
+        }
+        Cidade origem = cidades[escolhaOrigem - 1];
+        Cidade destino = cidades[escolhaDestino - 1];
+        if (origem == destino) {
+            IO.println("Origem e destino devem ser diferentes.");
+            return;
+        }
+        LocalDate data;
+        try {
+            data = LocalDate.parse(IO.readln("Data (dd/mm/aaaa): "), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        } catch (DateTimeParseException e) {
+            IO.println("Data inválida. Use o formato dd/mm/aaaa.");
+            return;
+        }
+        int encontrados = 0;
+        for (int i = 0; i < voos.size(); i++) {
+            Voo voo = voos.get(i);
+            if (voo.getRota().getOrigem() == origem
+                    && voo.getRota().getDestino() == destino
+                    && voo.getData().equals(data)) {
+                IO.println(String.format("%d - %s | %s | R$ %.2f", i + 1, voo.getRota(), voo.getData(), voo.getPrecoBase()));
+                encontrados++;
+            }
+        }
+        if (encontrados == 0) {
+            IO.println("Nenhum voo disponível para " + origem + " -> " + destino + " em " + data + ".");
+        }
     }
 
     // Aluno 3 (Rafael Santos): pede nome, sobrenome e número de registro e cadastra o cliente
