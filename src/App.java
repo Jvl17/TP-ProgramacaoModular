@@ -28,12 +28,25 @@ public class App {
 
     // Aluno 1 (Matheus Perona): mostra as opções do menu
     static void mostrarMenu() {
-        // TODO
+        IO.println("\n===== Sistema de Voos =====");
+        IO.println("1 - Cadastrar cliente");
+        IO.println("2 - Cadastrar voo");
+        IO.println("3 - Procurar voos");
+        IO.println("4 - Criar bilhete");
+        IO.println("5 - Comprar bilhete");
+        IO.println("0 - Sair");
     }
 
     // Aluno 1 (Matheus Perona): gera todas as rotas entre as cidades do enum Cidade
     static void gerarRotas() {
-        // TODO
+        rotas.clear();
+        for (Cidade origem : Cidade.values()){
+            for (Cidade destino : Cidade.values()){
+                if (origem != destino){
+                    rotas.add(new Rota(origem, destino));
+                }
+            }
+        }
     }
 
     // Aluno 2 (João Vitor): pede origem, destino e data e lista os voos disponíveis
