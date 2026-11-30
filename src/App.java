@@ -1,4 +1,5 @@
 // Agente utilizado: Claude Opus 5.5 (usado para criar o esqueleto do App.java)
+// Agente utilizado: Microsoft Copilot (para esqueleto da main/procurarVoos)
 
 import java.util.ArrayList;
 import java.time.LocalDate;
