@@ -192,13 +192,87 @@ public static void main(String[] args) {
         IO.println(String.format("Preço total: R$ %.2f", bilhete.calcularPreco()));
     }
 
-    // Aluno 4 (Caio Mayllart): cadastra um voo com rota, data e preço base
+        
     static void cadastrarVoo() {
-        // TODO
+        IO.println("\n--- Cadastrar voo ---");
+
+        if (rotas.isEmpty()) {
+            IO.println("Nenhuma rota disponível.");
+            return;
+        }
+
+        
+        IO.println("Rotas:");
+        for (int i = 0; i < rotas.size(); i++) {
+            IO.println((i + 1) + " - " + rotas.get(i));
+        }
+        int escolhaRota = lerNumero("Escolha a rota: ");
+        if (escolhaRota < 1 || escolhaRota > rotas.size()) {
+            IO.println("Rota inválida.");
+            return;
+        }
+        Rota rota = rotas.get(escolhaRota - 1);
+
+        
+        LocalDate data;
+        try {
+            data = LocalDate.parse(IO.readln("Data (dd/mm/aaaa): "), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        } catch (DateTimeParseException e) {
+            IO.println("Data inválida. Use o formato dd/mm/aaaa.");
+            return;
+        }
+
+        
+        double precoBase;
+        try {
+            precoBase = Double.parseDouble(IO.readln("Preço base (ex: 450.90): "));
+        } catch (NumberFormatException e) {
+            IO.println("Preço inválido.");
+            return;
+        }
+
+        
+        try {
+            Voo voo = new Voo(rota, data, precoBase);
+            voos.add(voo);
+            IO.println("Voo cadastrado: " + voo.getRota() + " | " + voo.getData() + " | R$ " + voo.getPrecoBase());
+        } catch (IllegalArgumentException e) {
+            IO.println("Erro: " + e.getMessage());
+        }
     }
 
-    // Aluno 4 (Caio Mayllart): associa um bilhete criado ao cliente
+    
     static void comprarBilhete() {
-        // TODO
+        IO.println("\n--- Comprar bilhete ---");
+
+        if (bilhetes.isEmpty()) {
+            IO.println("Nenhum bilhete criado. Crie um bilhete primeiro.");
+            return;
+        }
+
+        
+        IO.println("Bilhetes:");
+        for (int i = 0; i < bilhetes.size(); i++) {
+            Bilhete b = bilhetes.get(i);
+            IO.println((i + 1) + " - " + b.getCliente() + " | " + b.getOrigem() + " -> " + b.getDestino());
+        }
+        int escolha = lerNumero("Escolha o bilhete: ");
+        if (escolha < 1 || escolha > bilhetes.size()) {
+            IO.println("Bilhete inválido.");
+            return;
+        }
+        Bilhete bilhete = bilhetes.get(escolha - 1);
+        Cliente cliente = bilhete.getCliente();
+
+        
+        if (cliente.getBilhetes().contains(bilhete)) {
+            IO.println("Esse bilhete já foi comprado.");
+            return;
+        }
+
+        
+        cliente.addBilhete(bilhete);
+        IO.println("Bilhete comprado por " + cliente + " | Preço: R$ " + bilhete.calcularPreco());
+        IO.println("Total gasto por " + cliente.getNome() + ": R$ " + cliente.getTotal());
     }
 }
