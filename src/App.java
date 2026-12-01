@@ -192,7 +192,7 @@ public static void main(String[] args) {
         IO.println(String.format("Preço total: R$ %.2f", bilhete.calcularPreco()));
     }
 
-        
+    // Aluno 4 (Caio Mayllart): cadastra um voo com rota, data e preço base    
     static void cadastrarVoo() {
         IO.println("\n--- Cadastrar voo ---");
 
@@ -201,7 +201,7 @@ public static void main(String[] args) {
             return;
         }
 
-        
+        // 1) Mostra as rotas e o usuário escolhe uma
         IO.println("Rotas:");
         for (int i = 0; i < rotas.size(); i++) {
             IO.println((i + 1) + " - " + rotas.get(i));
@@ -213,7 +213,7 @@ public static void main(String[] args) {
         }
         Rota rota = rotas.get(escolhaRota - 1);
 
-        
+        // 2) Lê a data do voo
         LocalDate data;
         try {
             data = LocalDate.parse(IO.readln("Data (dd/mm/aaaa): "), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
@@ -222,7 +222,7 @@ public static void main(String[] args) {
             return;
         }
 
-        
+        // 3) Lê o preço base
         double precoBase;
         try {
             precoBase = Double.parseDouble(IO.readln("Preço base (ex: 450.90): "));
@@ -231,7 +231,7 @@ public static void main(String[] args) {
             return;
         }
 
-        
+        // 4) Cria o voo e guarda na lista (o Voo não aceita preço zero ou negativo)
         try {
             Voo voo = new Voo(rota, data, precoBase);
             voos.add(voo);
@@ -241,7 +241,7 @@ public static void main(String[] args) {
         }
     }
 
-    
+    // Aluno 4 (Caio Mayllart): associa um bilhete criado ao cliente
     static void comprarBilhete() {
         IO.println("\n--- Comprar bilhete ---");
 
@@ -250,7 +250,7 @@ public static void main(String[] args) {
             return;
         }
 
-        
+        // 1) Mostra os bilhetes criados e o usuário escolhe um
         IO.println("Bilhetes:");
         for (int i = 0; i < bilhetes.size(); i++) {
             Bilhete b = bilhetes.get(i);
@@ -264,13 +264,13 @@ public static void main(String[] args) {
         Bilhete bilhete = bilhetes.get(escolha - 1);
         Cliente cliente = bilhete.getCliente();
 
-        
+        // 2) Não deixa comprar o mesmo bilhete duas vezes
         if (cliente.getBilhetes().contains(bilhete)) {
             IO.println("Esse bilhete já foi comprado.");
             return;
         }
 
-        
+        // 3) Associa o bilhete ao cliente (essa é a compra)
         cliente.addBilhete(bilhete);
         IO.println("Bilhete comprado por " + cliente + " | Preço: R$ " + bilhete.calcularPreco());
         IO.println("Total gasto por " + cliente.getNome() + ": R$ " + cliente.getTotal());
